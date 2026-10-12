@@ -6,3 +6,6 @@ __pycache__/
 *.gguf
 *.safetensors
 *.server.log
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

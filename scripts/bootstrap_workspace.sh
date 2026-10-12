@@ -115,4 +115,4 @@ for f in "$WS/lattice/target/release/lattice-cli" "$WS/lattice/target/release/ex
   "$DATA/gguf/lattice-e4b-Q4_K_M.gguf" "$DATA/gguf/lattice-e2b-Q4_K_M.gguf" "$MEM/MEMORY.md" "$WS/.claude/settings.json"; do
   if [ -e "$f" ]; then echo "  ok       $f"; else echo "  MISSING  $f"; fi
 done
-echo "Next: open Claude Code in $WS and say \"continue from the handoff in gemma-e4b-lattice-finetune-/README.md\"."
+echo "Next: pbcopy < $HERE/workspace/HANDOFF_PROMPT.md; cd $WS && claude; then paste the prompt."

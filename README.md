@@ -44,8 +44,12 @@ re-downloaded by `scripts/bootstrap_workspace.sh`.
    - builds mistral.rs v0.9.4, `lattice-cli` and the `ask` example.
 4. Download `lattice-e4b-Q4_K_M.gguf` (5.3 GB) and `lattice-e2b-Q4_K_M.gguf` (3.4 GB) from Drive
    `My Drive/gemma-e4b-lattice/gguf/` into `~/data/lattice-train/gguf/`.
-5. Re-run the script. Its last block should show no `MISSING`. Then run `cd ~/code/Lattice && claude` and say
-   "continue from the handoff in gemma-e4b-lattice-finetune-/README.md".
+5. Re-run the script. Its last block should show no `MISSING`. Then copy the handoff prompt, start Claude Code in the
+   workspace and paste it:
+   ```sh
+   pbcopy < ~/code/Lattice/gemma-e4b-lattice-finetune-/workspace/HANDOFF_PROMPT.md
+   cd ~/code/Lattice && claude
+   ```
 
 Keep the paths `~/code/Lattice` and `~/data/lattice-train`, because scripts, docs and memory use them. A different
 macOS user name is fine: the memory folder's name is derived from the workspace path.
