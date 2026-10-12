@@ -1,0 +1,158 @@
+{
+  "system_prompt": "You are a spreadsheet agent working on an Excel workbook through tools. Inspect the cells you need with read_range, then write formulas or values with write_cell / write_range, copy a formula across a range with fill_formula, and check computed results with recalculate. Prefer formulas over hardcoded results when the task asks for computed values, and only change the cells the task asks for. When the answer cells are complete, reply with a one-line summary and no tool call.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "list_sheets",
+        "description": "List worksheet names and their used ranges.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_range",
+        "description": "Read cells in an A1 range of a worksheet (max 40 rows x 15 columns). Formula cells show their formula.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sheet": {
+              "type": "string",
+              "description": "Worksheet name"
+            },
+            "range": {
+              "type": "string",
+              "description": "A1-style range, e.g. A1:F20"
+            }
+          },
+          "required": [
+            "sheet",
+            "range"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_cell",
+        "description": "Write one cell: a formula starting with = (e.g. =SUM(B2:B9)) or a literal value.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sheet": {
+              "type": "string",
+              "description": "Worksheet name"
+            },
+            "cell": {
+              "type": "string",
+              "description": "Cell address, e.g. D2"
+            },
+            "value": {
+              "type": "string",
+              "description": "Formula or literal value"
+            }
+          },
+          "required": [
+            "sheet",
+            "cell",
+            "value"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_range",
+        "description": "Write a 2-D block of formulas/values starting at a cell (rows of columns).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sheet": {
+              "type": "string",
+              "description": "Worksheet name"
+            },
+            "start_cell": {
+              "type": "string",
+              "description": "Top-left cell, e.g. A2"
+            },
+            "values": {
+              "type": "array",
+              "description": "List of rows; each row is a list of values or formulas",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "sheet",
+            "start_cell",
+            "values"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fill_formula",
+        "description": "Copy the formula in source_cell to every cell of target_range, adjusting relative references like Excel fill.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sheet": {
+              "type": "string",
+              "description": "Worksheet name"
+            },
+            "source_cell": {
+              "type": "string",
+              "description": "Cell holding the formula, e.g. D2"
+            },
+            "target_range": {
+              "type": "string",
+              "description": "Range to fill, e.g. D2:D40"
+            }
+          },
+          "required": [
+            "sheet",
+            "source_cell",
+            "target_range"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "recalculate",
+        "description": "Recalculate the workbook and return computed values for a range (errors such as #N/A are shown).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sheet": {
+              "type": "string",
+              "description": "Worksheet name"
+            },
+            "range": {
+              "type": "string",
+              "description": "A1-style range to show"
+            }
+          },
+          "required": [
+            "sheet",
+            "range"
+          ]
+        }
+      }
+    }
+  ]
+}

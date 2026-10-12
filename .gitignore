@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# model weights live on Google Drive (My Drive/gemma-e4b-lattice/), never in git
+*.gguf
+*.safetensors
+*.server.log

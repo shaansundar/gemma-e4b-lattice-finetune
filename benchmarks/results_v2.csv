@@ -1,0 +1,45 @@
+source,model,suite,benchmark,score_pct,ci95_pct,n,delta_vs_base_pts,delta_ci95
+ours,Gemma-4-E4B base,gsm8k_think,Math · GSM8K (thinking),93.25,1.35,1319,,
+ours,Gemma-4-E4B + LoRA v1,gsm8k_think,Math · GSM8K (thinking),74.45,2.35,1319,-18.8,"[-21.2, -16.5]"
+ours,Gemma-4-E4B + LoRA v2,gsm8k_think,Math · GSM8K (thinking),93.78,1.3,1319,0.53,"[-0.5, +1.4]"
+ours,Gemma-4-E4B base,gsm8k_nothink,Math · GSM8K (no thinking),92.19,1.45,1319,,
+ours,Gemma-4-E4B + LoRA v1,gsm8k_nothink,Math · GSM8K (no thinking),86.28,1.86,1319,-5.91,"[-7.7, -4.1]"
+ours,Gemma-4-E4B + LoRA v2,gsm8k_nothink,Math · GSM8K (no thinking),92.34,1.44,1319,0.15,"[-0.6, +0.9]"
+ours,Gemma-4-E4B base,math500_think,Math · MATH-500 (thinking),93.4,1.95,500,,
+ours,Gemma-4-E4B + LoRA v1,math500_think,Math · MATH-500 (thinking),50.8,3.78,500,-42.6,"[-46.2, -38.9]"
+ours,Gemma-4-E4B + LoRA v2,math500_think,Math · MATH-500 (thinking),91.4,2.18,500,-2.0,"[-3.8, -0.2]"
+ours,Gemma-4-E4B base,math500_nothink,Math · MATH-500 (no thinking),75.8,3.76,500,,
+ours,Gemma-4-E4B + LoRA v1,math500_nothink,Math · MATH-500 (no thinking),66.2,4.15,500,-9.6,"[-14.0, -5.2]"
+ours,Gemma-4-E4B + LoRA v2,math500_nothink,Math · MATH-500 (no thinking),78.0,3.63,500,2.2,"[-0.6, +5.0]"
+ours,Gemma-4-E4B base,sbv_agentic,Excel · SpreadsheetBench-Verified (agent),15.64,3.77,358,,
+ours,Gemma-4-E4B + LoRA v1,sbv_agentic,Excel · SpreadsheetBench-Verified (agent),0.84,0.95,358,-14.8,"[-18.7, -10.6]"
+ours,Gemma-4-E4B + LoRA v2,sbv_agentic,Excel · SpreadsheetBench-Verified (agent),13.13,3.5,358,-2.51,"[-6.4, +1.4]"
+ours,Gemma-4-E4B base,srl_single,"Excel · SpreadsheetBench-Verified 120 (single-shot, v1 protocol)",16.67,6.7,120,,
+ours,Gemma-4-E4B + LoRA v1,srl_single,"Excel · SpreadsheetBench-Verified 120 (single-shot, v1 protocol)",25.83,7.86,120,9.17,"[+1.7, +16.7]"
+ours,Gemma-4-E4B + LoRA v2,srl_single,"Excel · SpreadsheetBench-Verified 120 (single-shot, v1 protocol)",22.5,7.5,120,5.83,"[-1.7, +12.5]"
+ours,Gemma-4-E4B base,excel,Excel · formulas (synthetic v2),41.67,5.59,300,,
+ours,Gemma-4-E4B + LoRA v1,excel,Excel · formulas (synthetic v2),79.67,4.56,300,38.0,"[+31.7, +44.0]"
+ours,Gemma-4-E4B + LoRA v2,excel,Excel · formulas (synthetic v2),95.67,2.31,300,54.0,"[+48.3, +60.0]"
+ours,Gemma-4-E4B base,excel_code,Excel · openpyxl code,75.0,14.35,36,,
+ours,Gemma-4-E4B + LoRA v1,excel_code,Excel · openpyxl code,94.44,7.59,36,19.44,"[+2.8, +36.1]"
+ours,Gemma-4-E4B + LoRA v2,excel_code,Excel · openpyxl code,100.0,0.0,36,25.0,"[+11.1, +38.9]"
+published,Gemma 3 4B IT,,GSM8K,89.2,,1319,,
+published,Gemma 3 12B IT,,GSM8K,94.4,,1319,,
+published,Qwen2.5-3B-Instruct,,GSM8K,86.7,,1319,,
+published,Qwen2.5-7B-Instruct,,GSM8K,91.6,,1319,,
+published,Llama-3.1-8B-Instruct,,GSM8K,84.5,,1319,,
+published,Qwen3-4B (non-thinking),,MATH-500,84.8,,500,,
+published,Qwen3-8B (non-thinking),,MATH-500,87.4,,500,,
+published,Qwen3-4B (thinking),,MATH-500,97.0,,500,,
+published,Qwen3-8B (thinking),,MATH-500,97.4,,500,,
+published,Qwen2.5-7B-Instruct,,MATH-500,77.6,,500,,
+published,Gemma 3 12B IT,,MATH-500,85.6,,500,,
+published,Llama-3.1-8B-Instruct,,MATH-500,54.8,,500,,
+published,Qwen3-4B-Instruct-2507,,SpreadsheetBench,9.3,,,,
+published,Qwen3-4B,,SpreadsheetBench,11.0,,,,
+published,Qwen3-4B-Thinking-2507,,SpreadsheetBench,12.0,,,,
+published,Qwen3-8B,,SpreadsheetBench,15.9,,,,
+published,Qwen3-32B,,SpreadsheetBench,17.6,,,,
+published,GPT-4o,,SpreadsheetBench,18.4,,,,
+published,Spreadsheet-RL 4B (Qwen3-4B-Thinking + RL),,SpreadsheetBench,23.4,,,,
+published,OpenAI o3,,SpreadsheetBench,23.3,,,,

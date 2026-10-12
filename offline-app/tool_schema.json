@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "generate_formula",
+      "description": "Emit Excel formula + one-line explanation. Tag modern:true for XLOOKUP/LET/LAMBDA/FILTER.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task": {"type": "string"},
+          "range": {"type": "string"},
+          "formula": {"type": "string"},
+          "modern": {"type": "boolean"},
+          "explanation": {"type": "string"}
+        },
+        "required": ["task", "formula", "explanation"]
+      }
+    },
+    {
+      "name": "generate_openpyxl_script",
+      "description": "Emit Python openpyxl script that reads/writes xlsx, uses formulas not hardcoded values, creates charts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spec": {"type": "string"},
+          "python": {"type": "string"},
+          "output_path": {"type": "string"}
+        },
+        "required": ["spec", "python"]
+      }
+    },
+    {
+      "name": "explain_error",
+      "description": "Explain #NAME? #VALUE! #REF! etc. and fix. Check _xlfn prefix, quoted sheet names, merged-cell anchors.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cell": {"type": "string"},
+          "formula": {"type": "string"},
+          "error": {"type": "string"},
+          "fix": {"type": "string"}
+        },
+        "required": ["cell", "error", "fix"]
+      }
+    }
+  ]
+}

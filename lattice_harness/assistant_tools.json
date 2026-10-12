@@ -1,0 +1,430 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "inspect_workbook",
+   "description": "Summary of the workbook: sheets, used ranges, tables, charts, names, selection.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "read_range",
+   "description": "Read cells as a grid; formula cells show =FORMULA\u2192value. Default: the used range.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "range": {
+      "type": "string",
+      "description": "e.g. A1:D10, B:B, Sheet2!A1:C3"
+     },
+     "sheet": {
+      "type": "string",
+      "description": "Sheet name (default active)"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_cell",
+   "description": "One cell: value, formula, display text, style.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "cell": {
+      "type": "string",
+      "description": "e.g. B7 or Sheet2!C3"
+     }
+    },
+    "required": [
+     "cell"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_cell",
+   "description": "Enter one cell as if typed: number, text or =formula.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "cell": {
+      "type": "string"
+     },
+     "input": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "cell",
+     "input"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "write_range",
+   "description": "Write rows of values from the top-left cell of range; strings starting with = are formulas.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "range": {
+      "type": "string",
+      "description": "Top-left cell or range"
+     },
+     "values": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "range",
+     "values"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "evaluate_formula",
+   "description": "Compute a formula without changing any cell.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "formula": {
+      "type": "string"
+     },
+     "cell": {
+      "type": "string",
+      "description": "Evaluate as if in this cell"
+     }
+    },
+    "required": [
+     "formula"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "format_range",
+   "description": "Apply several formats to a range in one call.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "range": {
+      "type": "string"
+     },
+     "bold": {
+      "type": "boolean"
+     },
+     "italic": {
+      "type": "boolean"
+     },
+     "underline": {
+      "type": "boolean"
+     },
+     "fontName": {
+      "type": "string"
+     },
+     "fontSize": {
+      "type": "number"
+     },
+     "fontColor": {
+      "type": "string",
+      "description": "#RRGGBB or auto"
+     },
+     "fillColor": {
+      "type": "string",
+      "description": "#RRGGBB or none"
+     },
+     "numberFormat": {
+      "type": "string",
+      "description": "Name (Currency, Percentage, Short Date\u2026) or code"
+     },
+     "horizontalAlign": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right",
+       "justify"
+      ]
+     },
+     "wrapText": {
+      "type": "boolean"
+     },
+     "borders": {
+      "type": "string",
+      "description": "Preset: all, outside, thickOutside, bottom, top, none\u2026"
+     }
+    },
+    "required": [
+     "range"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sort_range",
+   "description": "Sort rows by one or more columns, most significant first.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "keys": {
+      "type": "array",
+      "description": "e.g. [\"B\"], [\"C desc\"] or [{\"column\":\"C\",\"order\":\"desc\"}]",
+      "items": {
+       "type": [
+        "string",
+        "object"
+       ]
+      }
+     },
+     "range": {
+      "type": "string"
+     },
+     "header": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "keys"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "filter",
+   "description": "Filter rows by a column (turns on AutoFilter when needed).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "column": {
+      "type": "string",
+      "description": "Column letter"
+     },
+     "range": {
+      "type": "string"
+     },
+     "values": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "number",
+        "boolean"
+       ]
+      },
+      "description": "Values to keep"
+     },
+     "custom": {
+      "type": "object",
+      "description": "{op, value, op2?, value2?, and?}"
+     },
+     "top": {
+      "type": "object",
+      "description": "{count, bottom?, percent?}"
+     },
+     "blanks": {
+      "type": "boolean"
+     },
+     "clear": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "column"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "create_table",
+   "description": "Format a range as a table (structured references, banded rows, filter buttons).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "range": {
+      "type": "string"
+     },
+     "header": {
+      "type": "boolean"
+     },
+     "name": {
+      "type": "string"
+     },
+     "style": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "range"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "insert_chart",
+   "description": "Insert a chart from a data range including headers.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "range": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "column",
+       "bar",
+       "line",
+       "pie",
+       "doughnut",
+       "area",
+       "scatter",
+       "bubble",
+       "radar",
+       "combo",
+       "histogram",
+       "waterfall",
+       "funnel",
+       "treemap",
+       "sunburst",
+       "boxWhisker",
+       "stock"
+      ]
+     },
+     "subtype": {
+      "type": "string",
+      "enum": [
+       "clustered",
+       "stacked",
+       "stacked100",
+       "markers"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "description": "Top-left anchor cell"
+     }
+    },
+    "required": [
+     "range",
+     "type"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "execute_command",
+   "description": "Run any Lattice command by id (every ribbon/menu action, undo, files). Look ids and params up with list_commands. file.*, app.*, window.* and sheet deletion ask the user first.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "command": {
+      "type": "string",
+      "description": "e.g. edit.fillDown, view.freezePanes, data.removeDuplicates"
+     },
+     "params": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "command"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_commands",
+   "description": "Search Lattice commands: id, label, ribbon path, params.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "search": {
+      "type": "string"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_functions",
+   "description": "Search worksheet functions Lattice supports: signature and description.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "search": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "lattice_docs",
+   "description": "Search Lattice's documentation: features, shortcuts, lattice-cli, MCP, scripting, file formats.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "search": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "search"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "model": "Gemma 3 4B IT",
+  "benchmark": "GSM8K",
+  "protocol": "0-shot CoT, sampling",
+  "score_pct": 89.2,
+  "n": 1319,
+  "citation": "Gemma 3 Technical Report (arXiv 2503.19786), IT results table"
+ },
+ {
+  "model": "Gemma 3 12B IT",
+  "benchmark": "GSM8K",
+  "protocol": "0-shot CoT, sampling",
+  "score_pct": 94.4,
+  "n": 1319,
+  "citation": "Gemma 3 Technical Report (arXiv 2503.19786), IT results table"
+ },
+ {
+  "model": "Qwen2.5-3B-Instruct",
+  "benchmark": "GSM8K",
+  "protocol": "report setting",
+  "score_pct": 86.7,
+  "n": 1319,
+  "citation": "Qwen2.5 Technical Report (arXiv 2412.15115), Tables 8-9"
+ },
+ {
+  "model": "Qwen2.5-7B-Instruct",
+  "benchmark": "GSM8K",
+  "protocol": "report setting",
+  "score_pct": 91.6,
+  "n": 1319,
+  "citation": "Qwen2.5 Technical Report (arXiv 2412.15115), Tables 8-9"
+ },
+ {
+  "model": "Llama-3.1-8B-Instruct",
+  "benchmark": "GSM8K",
+  "protocol": "as reported by Qwen2.5",
+  "score_pct": 84.5,
+  "n": 1319,
+  "citation": "Qwen2.5 Technical Report (arXiv 2412.15115), Tables 8-9"
+ },
+ {
+  "model": "Qwen3-4B (non-thinking)",
+  "benchmark": "MATH-500",
+  "protocol": "non-thinking mode",
+  "score_pct": 84.8,
+  "n": 500,
+  "citation": "Qwen3 Technical Report (arXiv 2505.09388), Tables 17-18"
+ },
+ {
+  "model": "Qwen3-8B (non-thinking)",
+  "benchmark": "MATH-500",
+  "protocol": "non-thinking mode",
+  "score_pct": 87.4,
+  "n": 500,
+  "citation": "Qwen3 Technical Report (arXiv 2505.09388), Tables 17-18"
+ },
+ {
+  "model": "Qwen3-4B (thinking)",
+  "benchmark": "MATH-500",
+  "protocol": "thinking mode",
+  "score_pct": 97.0,
+  "n": 500,
+  "citation": "Qwen3 Technical Report (arXiv 2505.09388), Tables 17-18"
+ },
+ {
+  "model": "Qwen3-8B (thinking)",
+  "benchmark": "MATH-500",
+  "protocol": "thinking mode",
+  "score_pct": 97.4,
+  "n": 500,
+  "citation": "Qwen3 Technical Report (arXiv 2505.09388), Tables 17-18"
+ },
+ {
+  "model": "Qwen2.5-7B-Instruct",
+  "benchmark": "MATH-500",
+  "protocol": "as reported by Qwen3",
+  "score_pct": 77.6,
+  "n": 500,
+  "citation": "Qwen3 Technical Report (arXiv 2505.09388), Tables 17-18"
+ },
+ {
+  "model": "Gemma 3 12B IT",
+  "benchmark": "MATH-500",
+  "protocol": "as reported by Qwen3",
+  "score_pct": 85.6,
+  "n": 500,
+  "citation": "Qwen3 Technical Report (arXiv 2505.09388), Tables 17-18"
+ },
+ {
+  "model": "Llama-3.1-8B-Instruct",
+  "benchmark": "MATH-500",
+  "protocol": "as reported by Qwen3",
+  "score_pct": 54.8,
+  "n": 500,
+  "citation": "Qwen3 Technical Report (arXiv 2505.09388), Tables 17-18"
+ },
+ {
+  "model": "Qwen3-4B-Instruct-2507",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, agent with tools (Spreadsheet Gym), Pass@1",
+  "score_pct": 9.3,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ },
+ {
+  "model": "Qwen3-4B",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, agent with tools (Spreadsheet Gym), Pass@1",
+  "score_pct": 11.0,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ },
+ {
+  "model": "Qwen3-4B-Thinking-2507",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, agent with tools (Spreadsheet Gym), Pass@1",
+  "score_pct": 12.0,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ },
+ {
+  "model": "Qwen3-8B",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, agent with tools (Spreadsheet Gym), Pass@1",
+  "score_pct": 15.9,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ },
+ {
+  "model": "Qwen3-32B",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, agent with tools (Spreadsheet Gym), Pass@1",
+  "score_pct": 17.6,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ },
+ {
+  "model": "GPT-4o",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, Windows + Excel (OpenAI-reported)",
+  "score_pct": 18.4,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ },
+ {
+  "model": "Spreadsheet-RL 4B (Qwen3-4B-Thinking + RL)",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, agent with tools, Pass@1",
+  "score_pct": 23.4,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ },
+ {
+  "model": "OpenAI o3",
+  "benchmark": "SpreadsheetBench",
+  "protocol": "full benchmark, OSX + LibreOffice (OpenAI-reported)",
+  "score_pct": 23.3,
+  "n": null,
+  "citation": "Spreadsheet-RL (arXiv 2605.22642), Table 1"
+ }
+]

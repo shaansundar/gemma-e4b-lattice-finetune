@@ -1,0 +1,26 @@
+{
+  "base_model": "google/gemma-4-E4B-it",
+  "mix_policy": "math 35 / spreadsheet-formula 35 / openpyxl-charts-vba 20 / vision 10, EN only, pilot 200 rows then full ~10k",
+  "note": "commercial_ok:false rows allowed per user (anything OK) but flagged for later commercial ablation",
+  "datasets": [
+    {"id": "openai/gsm8k", "license": "mit", "commercial_ok": true, "role": "math word problems", "split": "train", "weight": 0.12},
+    {"id": "meta-math/MetaMathQA", "license": "mit", "commercial_ok": true, "role": "bootstrapped GSM8K/MATH rewrites", "split": "train", "weight": 0.08},
+    {"id": "microsoft/orca-math-word-problems-200k", "license": "mit", "commercial_ok": true, "role": "synthetic word problems", "split": "train", "weight": 0.05},
+    {"id": "EleutherAI/hendrycks_math", "license": "mit", "commercial_ok": true, "role": "competition-lite", "split": "train", "weight": 0.05},
+    {"id": "TIGER-Lab/MathInstruct", "license": "mit", "commercial_ok": true, "role": "CoT math", "split": "train", "weight": 0.03},
+    {"id": "nvidia/OpenMathInstruct-2", "license": "cc-by-4.0", "commercial_ok": true, "role": "large math instruct", "split": "train", "weight": 0.02},
+    {"id": "KAKA22/SpreadsheetBench-v2", "license": "mit", "commercial_ok": true, "role": "core spreadsheet workflows (anchor)", "split": "train", "weight": 0.20},
+    {"id": "Spreadsheet-RL/Spreadsheet-RL", "license": "cc-by-sa-4.0", "commercial_ok": true, "role": "RL tasks input.xlsx/output.xlsx + instruction.json", "split": "train", "weight": 0.10},
+    {"id": "Longitude-Labs/bluefin-release", "license": "cc-by-nc-4.0", "commercial_ok": false, "role": "financial modeling interrogation/manipulation/synthesis, xlsx bytes", "split": "test (repurpose as train with rubric)", "weight": 0.05},
+    {"id": "MathArena/aime_2026_I", "license": "cc-by-nc-sa-4.0", "commercial_ok": false, "role": "AIME eval-only, do not train bulk", "split": "test", "weight": 0.0},
+    {"id": "lmms-lab/DocVQA", "license": "apache-2.0", "commercial_ok": true, "role": "vision doc/table OCR", "split": "train slice", "weight": 0.05},
+    {"id": "HuggingFaceM4/ChartQA", "license": "gpl-3.0", "commercial_ok": false, "role": "chart screenshot -> table, copyleft flagged", "split": "train slice", "weight": 0.05},
+    {"id": "synthetic/openpyxl-templated", "license": "apache-2.0 (generated)", "commercial_ok": true, "role": "openpyxl read/write/format/chart/VBA-preserve tasks from data/synthetic_openpyxl_tasks.py", "split": "generated", "weight": 0.20}
+  ],
+  "format": {
+    "chat": "system/user/assistant, strip prior thought from history, enable_thinking=True for math reasoning",
+    "multimodal_order": "image before text (Gemma-4 best practice), audio dropped",
+    "image_budgets": {"pilot": 280, "ocr_tasks": 560, "classification": 140},
+    "max_seq_len": {"A100": 6144, "L4_fallback": 3072}
+  }
+}
