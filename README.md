@@ -68,7 +68,7 @@ transcripts, and the optional Monid dataset-search MCP.
 
 ### What's next
 
-1. **Runtime benchmark (llama.cpp vs mistral.rs).** This picks the app's runtime. `bench_runtime.py` measures load
+1. **Runtime benchmark (llama.cpp vs mistral.rs): done 2026-10-12, see [Runtime benchmark](#runtime-benchmark-2026-10-12).** This picks the app's runtime. `bench_runtime.py` measures load
    time, memory, time to first token and tokens per second on the real app prompts (rendered by `ask --dump-prompt`).
    Run it for each GGUF, CPU-only with `--threads 4` and on Metal with `--gpu`. The M4 Max is much faster than the
    8 GB laptops the E2B tier targets, so treat its CPU numbers as best cases. Nobody has tested whether mistral.rs
@@ -131,6 +131,47 @@ under `lattice_eval/` and `bench_v2/`.
 - **The baselines make almost no tool calls**, because they never saw Lattice's tool format. Their zeros measure the
   format as much as the skill.
 - **Held-out families are small** (24 and 12 tasks), so those rates have ±10–15-point uncertainty.
+
+## Runtime benchmark (2026-10-12)
+
+Machine: Mac Studio, M4 Max, 64 GB. Runtimes: llama.cpp b11555 (`llama-server`) and mistral.rs v0.9.4 (CPU build). Prompts are
+the real first prompts of four assistant requests on the `sales` sample (about 1,540 tokens each), greedy, 128 max tokens,
+`--ctx-size 16384`. "Cold" is the first request on a fresh server; "warm" requests share the system-prompt prefix, as in the
+app. Raw results: `benchmarks/runtime_{e2b,e4b}_{cpu,gpu}.json` (+ `.log`); end-to-end runs: `benchmarks/ask_runs.log`.
+
+| Tier / mode | Load | RSS loaded (peak) | Cold first token | Warm first token | Generation |
+|---|---|---|---|---|---|
+| E2B, CPU, 4 threads | 10.2 s (cold file cache) | 4.9 GB (5.1) | 7.5 s | 0.13–0.16 s | 57.6 tok/s |
+| E2B, Metal | 1.0 s | 3.6 GB (3.6) | 1.0 s | 0.03–0.17 s | 145–151 tok/s |
+| E4B, CPU, 4 threads | 4.1 s | 8.3 GB (8.6) | 14.5 s | 0.22–0.27 s | 33.8 tok/s |
+| E4B, Metal | 1.0 s | 5.6 GB (5.7) | 1.4 s | 0.05–0.10 s | 93–96 tok/s |
+
+**mistral.rs doesn't load them.** All four runs fail at startup with:
+`Error: GGUF architecture gemma4 is supported only as a multimodal model. Pass its companion projector with --mmproj <file>,
+or load from a GGUF repository that publishes one; text-only gemma4 checkpoints are not supported`.
+Our GGUFs are text-only and no projector was exported, so mistral.rs v0.9.4 can't run them as they are. I didn't try
+`--mmproj` (it needs a file we don't have) or a newer mistral.rs, per "don't spend hours". Its speed is therefore unmeasured.
+
+**End-to-end `ask`** (agent loop + Lattice tools, 4-thread CPU and Metal, one greedy run per request, so a smoke test and not an eval):
+
+| Request | E2B CPU / Metal | E4B CPU / Metal |
+|---|---|---|
+| Bold + freeze header | correct, 9.0 s / 1.5 s | **failed**: invented tools `format__bold`, `viewproc.freeze` / `view.freezePanes`, then claimed success; 17.0 s / 2.0 s |
+| Fastest-growing region | correct (Online, 55.8%), 8.5 s / 0.9 s | **wrong** (`Total`), 16.7 s / 1.7 s |
+| Share-of-total column H | correct, filled H4:H17, 10.0 s / 1.5 s | CPU: looped on `#VALUE!` until the 10-step cap (27.6 s, 18k prompt tokens); Metal: header only, 1.7 s |
+
+- On this sample E2B did better than E4B. Three requests prove nothing about the eval numbers above, but the E4B failures
+  (invented tool names, a false success message) are worth a look before shipping: tool-name validation or a retry in
+  the harness, or a rerun of the E4B checkpoint comparison.
+- Cold CPU first token is prefill-bound (about 205 tok/s on E2B, 106 on E4B, for a 1.5k prompt). Real app prompts are 3–5k
+  tokens, so an 8 GB laptop will wait much longer than the 7.5 s here. The M4 Max CPU numbers are a best case.
+- E2B on CPU needs 4.9 GB resident at `--ctx-size 16384`, which is tight for the 8 GB tier. A smaller context (prompts are
+  3–5k tokens) would cut the KV cache. Not tested.
+
+**Recommendation: ship llama.cpp as the sidecar** (what the app already uses). It runs both tiers today; mistral.rs can't load
+the GGUFs, and in-process mistral.rs would also need the multimodal path or a re-export. Use Metal/GPU offload when available
+(about 2.5× the CPU generation speed and a 5–15× lower cold first token) and keep the CPU path for the E2B tier. Still to
+measure: the E2B CPU tier on a real 8 GB machine.
 
 ## Benchmark results (v2.1, 2026-10-11)
 

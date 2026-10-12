@@ -1,0 +1,91 @@
+{
+ "gguf": "lattice-e4b-Q4_K_M.gguf",
+ "gguf_mb": 5057,
+ "threads": 4,
+ "gpu": true,
+ "max_tokens": 128,
+ "runtimes": [
+  {
+   "runtime": "llama.cpp",
+   "cmd": [
+    "/Users/outcome/data/lattice-train/runtime/llama-b11555/llama-b11555/llama-server",
+    "-m",
+    "/Users/outcome/data/lattice-train/gguf/lattice-e4b-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "62076",
+    "--ctx-size",
+    "16384",
+    "--n-gpu-layers",
+    "99",
+    "--parallel",
+    "1",
+    "--no-webui",
+    "--threads",
+    "4"
+   ],
+   "load_s": 1.03,
+   "rss_mb_loaded": 5550,
+   "runs": [
+    {
+     "request": "Make the header row bold and freeze it.",
+     "cold": true,
+     "prompt_tokens": 1540,
+     "completion_tokens": 36,
+     "ttft_s": 1.36,
+     "total_s": 1.73,
+     "gen_tok_s": 93.8,
+     "text": "<|tool_call>call:format__bold{range:<|\"|>B4:I4<|\"|>}<tool_call|><|tool_call>call:view.freezePanes{pane:<|\"|>B5<|\"|>}<tool_call|>"
+    },
+    {
+     "request": "Which region grew fastest from Q1 to Q4?",
+     "cold": false,
+     "prompt_tokens": 1542,
+     "completion_tokens": 44,
+     "ttft_s": 0.1,
+     "total_s": 0.55,
+     "gen_tok_s": 96.1,
+     "text": "<|tool_call>call:evaluate_formula{formula:<|\"|>=INDEX(B5:B11,MATCH(MAX(F5:F11),F5:F11,0))<|\"|>}<tool_call|>"
+    },
+    {
+     "request": "Add a column H with each region's share of the grand total.",
+     "cold": false,
+     "prompt_tokens": 1546,
+     "completion_tokens": 28,
+     "ttft_s": 0.05,
+     "total_s": 0.34,
+     "gen_tok_s": 93.0,
+     "text": "<|tool_call>call:set_cell{cell:<|\"|>H4<|\"|>,input:<|\"|>=B4/B11<|\"|>}<tool_call|>"
+    },
+    {
+     "request": "How do I export this sheet to CSV from the command line?",
+     "cold": false,
+     "prompt_tokens": 1544,
+     "completion_tokens": 18,
+     "ttft_s": 0.05,
+     "total_s": 0.23,
+     "gen_tok_s": 93.6,
+     "text": "<|tool_call>call:lattice_docs{search:<|\"|>csv export command line<|\"|>}<tool_call|>"
+    }
+   ],
+   "rss_mb_peak": 5692
+  },
+  {
+   "runtime": "mistral.rs",
+   "cmd": [
+    "/Users/outcome/data/lattice-train/runtime/mistralrs/install/bin/mistralrs",
+    "serve",
+    "-p",
+    "62084",
+    "-m",
+    "/Users/outcome/data/lattice-train/gguf",
+    "-f",
+    "lattice-e4b-Q4_K_M.gguf",
+    "--max-seqs",
+    "1"
+   ],
+   "error": "server exited with 1"
+  }
+ ]
+}

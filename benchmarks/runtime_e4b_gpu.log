@@ -1,0 +1,9 @@
+== llama.cpp: /Users/outcome/data/lattice-train/runtime/llama-b11555/llama-b11555/llama-server -m /Users/outcome/data/lattice-train/gguf/lattice-e4b-Q4_K_M.gguf --host 127.0.0.1 --port 62076 --ctx-size 16384 --n-gpu-layers 99 --parallel 1 --no-webui --threads 4
+  cold prompt 1540 tok | first token 1.36s | gen 93.8 tok/s (36 tok) | '<|tool_call>call:format__bold{range:<|"|>B4:I4<|"|>}<tool_call|><|tool_call>call'
+  warm prompt 1542 tok | first token 0.1s | gen 96.1 tok/s (44 tok) | '<|tool_call>call:evaluate_formula{formula:<|"|>=INDEX(B5:B11,MATCH(MAX(F5:F11),F'
+  warm prompt 1546 tok | first token 0.05s | gen 93.0 tok/s (28 tok) | '<|tool_call>call:set_cell{cell:<|"|>H4<|"|>,input:<|"|>=B4/B11<|"|>}<tool_call|>'
+  warm prompt 1544 tok | first token 0.05s | gen 93.6 tok/s (18 tok) | '<|tool_call>call:lattice_docs{search:<|"|>csv export command line<|"|>}<tool_cal'
+  load 1.03s | RSS 5550 MB loaded, 5692 MB peak
+== mistral.rs: /Users/outcome/data/lattice-train/runtime/mistralrs/install/bin/mistralrs serve -p 62084 -m /Users/outcome/data/lattice-train/gguf -f lattice-e4b-Q4_K_M.gguf --max-seqs 1
+  FAILED: server exited with 1
+wrote benchmarks/runtime_e4b_gpu.json

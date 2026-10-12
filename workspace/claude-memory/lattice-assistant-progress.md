@@ -40,3 +40,22 @@ Left: runtime benchmark (llama.cpp vs mistral.rs; GGUFs come from Drive gguf/), 
 Optional: E2B math fix run (more math replay / lower LR) needs another A100 session.
 
 Related: [[lattice-assistant-decisions]], [[colab-mcp-workflow]]
+
+Runtime benchmark DONE 2026-10-12 (Mac Studio; README "Runtime benchmark", benchmarks/runtime_*.json, ask_runs.log):
+llama.cpp works for both GGUFs (E2B CPU4 57.6 tok/s, 4.9 GB RSS, cold TTFT 7.5 s; Metal 150 tok/s. E4B CPU 33.8, 8.3 GB; Metal 95).
+mistral.rs v0.9.4 can't load them: "gemma4 supported only as multimodal... pass --mmproj" (not pursued). Recommendation: llama.cpp sidecar.
+`ask` smoke test: E2B right 3/3; E4B invented tool names (format__bold), wrong answer, #VALUE! loop — investigate before shipping.
+In-app model install DONE 2026-10-12 (lattice, uncommitted; plan ~/.claude/plans/i-want-you-to-luminous-nebula.md). Owner choices:
+models from public Drive links for now (licensing/payments backend later -> `Source` list in crates/assistant/src/models.rs),
+llama-server BUNDLED in the app (macOS: Contents/Helpers/assistant via packaging/macos/package.sh, LATTICE_LLAMA_DIR[_AARCH64|_X86_64]),
+ureq(rustls)+sha2 for downloads. New: models.rs (catalog, pinned sha256, recommend by RAM, per-user models dir), download.rs
+(resume .part, Drive confirm/quota pages, cancel, hash verify, import), install::launch (GPU->CPU, OOM->smaller ctx, port retry,
+per-app pid files llama-server-<apppid>.pid + reap_stale), agent guards (Warning when all calls failed; stop after 3 identical
+results), pane setup screen + assistant.{models,install,importModel,cancelInstall,removeModel,useModel,manageModels}.
+Verified: unit tests, real app E2E (download from local mirror -> verify -> Metal sidecar -> request), packaged .app with bundled
+runtime, sidecar kill -> auto restart, app SIGKILL -> orphan reaped at next start, clean quit stops sidecar.
+Findings: ctx size barely changes RSS (E2B CPU 4.87 GB @4k vs 4.95 @16k), so ctx stays 16k. Ad-hoc signing + hardened runtime
+breaks llama-server's dylib loading ("different Team IDs"): package.sh uses --options runtime only with a real identity.
+BLOCKERS: Drive file ids are empty (E4B_DRIVE_ID/E2B_DRIVE_ID in models.rs; user must share "Anyone with the link" and give ids);
+Gemma 4 licence wording marked TO CONFIRM in ATTRIBUTION.md; Windows/Linux llama-server bundling not done (only macOS packaging).
+Still open: E2B CPU on a real 8 GB machine, PR. Nothing committed from the Mac Studio yet.

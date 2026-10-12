@@ -1,0 +1,91 @@
+{
+ "gguf": "lattice-e2b-Q4_K_M.gguf",
+ "gguf_mb": 3258,
+ "threads": 4,
+ "gpu": true,
+ "max_tokens": 128,
+ "runtimes": [
+  {
+   "runtime": "llama.cpp",
+   "cmd": [
+    "/Users/outcome/data/lattice-train/runtime/llama-b11555/llama-b11555/llama-server",
+    "-m",
+    "/Users/outcome/data/lattice-train/gguf/lattice-e2b-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "62049",
+    "--ctx-size",
+    "16384",
+    "--n-gpu-layers",
+    "99",
+    "--parallel",
+    "1",
+    "--no-webui",
+    "--threads",
+    "4"
+   ],
+   "load_s": 1.03,
+   "rss_mb_loaded": 3575,
+   "runs": [
+    {
+     "request": "Make the header row bold and freeze it.",
+     "cold": true,
+     "prompt_tokens": 1540,
+     "completion_tokens": 59,
+     "ttft_s": 1.02,
+     "total_s": 1.41,
+     "gen_tok_s": 145.2,
+     "text": "<|tool_call>call:execute_command{command:<|\"|>home.bold<|\"|>,params:{range:<|\"|>B4:I4<|\"|>}}<tool_call|><|tool_call>call:execute_command{command:<|\"|>view.freezeTopRow<|\"|>,params:{range:<|\"|>A5:I5<|\"|>}}<tool_call|>"
+    },
+    {
+     "request": "Which region grew fastest from Q1 to Q4?",
+     "cold": false,
+     "prompt_tokens": 1542,
+     "completion_tokens": 24,
+     "ttft_s": 0.17,
+     "total_s": 0.32,
+     "gen_tok_s": 149.4,
+     "text": "<|tool_call>call:evaluate_formula{formula:<|\"|>=MAX(H5:H10)<|\"|>}<tool_call|>"
+    },
+    {
+     "request": "Add a column H with each region's share of the grand total.",
+     "cold": false,
+     "prompt_tokens": 1546,
+     "completion_tokens": 52,
+     "ttft_s": 0.03,
+     "total_s": 0.37,
+     "gen_tok_s": 150.8,
+     "text": "<|tool_call>call:set_cell{cell:<|\"|>H4<|\"|>,input:<|\"|>% of Total<|\"|>}<tool_call|><|tool_call>call:set_cell{cell:<|\"|>H5<|\"|>,input:<|\"|>=C5/$F$11<|\"|>}<tool_call|>"
+    },
+    {
+     "request": "How do I export this sheet to CSV from the command line?",
+     "cold": false,
+     "prompt_tokens": 1544,
+     "completion_tokens": 18,
+     "ttft_s": 0.03,
+     "total_s": 0.14,
+     "gen_tok_s": 150.1,
+     "text": "<|tool_call>call:lattice_docs{search:<|\"|>export csv cmd line<|\"|>}<tool_call|>"
+    }
+   ],
+   "rss_mb_peak": 3649
+  },
+  {
+   "runtime": "mistral.rs",
+   "cmd": [
+    "/Users/outcome/data/lattice-train/runtime/mistralrs/install/bin/mistralrs",
+    "serve",
+    "-p",
+    "62057",
+    "-m",
+    "/Users/outcome/data/lattice-train/gguf",
+    "-f",
+    "lattice-e2b-Q4_K_M.gguf",
+    "--max-seqs",
+    "1"
+   ],
+   "error": "server exited with 1"
+  }
+ ]
+}

@@ -22,6 +22,10 @@ Lattice surface: 315 commands (~15K tok), 501 functions (~23K tok), MCP 22 tools
 Design stance: train tool schema + core ~50 commands + Lattice-verified behaviour; long tail via list_commands/list_functions lookup
 (catalog changes every release).
 
+- Model delivery (2026-10-12): users download models IN THE APP (Assistant pane setup screen: both models, device-recommended
+  one badged, pros/cons); source = public Google Drive links for now, later the owner's own backend (licensing + payments).
+  Runtime llama.cpp `llama-server` is BUNDLED in the app (not downloaded). HTTPS via one small crate (ureq + rustls).
+
 **Why:** model is redistributed in a desktop app for all users, incl. low-end machines.
 **How to apply:** every design/training choice for the Lattice assistant follows these; re-ask only if new facts contradict them.
 

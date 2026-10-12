@@ -2,4 +2,5 @@
 - [Finetune v1 results](gemma-finetune-v1-results.md) — Excel up, math regressed (terse answers); v2 = self-distilled math
 - [v2 execution state](v2-execution-state.md) — v2 + v2.1 complete; SpreadsheetBench target missed (16.6 vs 23.4); repo moved to ~/code/Lattice
 - [Lattice assistant decisions](lattice-assistant-decisions.md) — owner choices for baking the model into Lattice: v2 base, E4B+E2B tier, apply-directly, router, keep v2 data, desktop, ~60 CU
-- [Lattice assistant progress](lattice-assistant-progress.md) — chain DONE 2026-10-12: E4B/E2B results, GGUFs on Drive, what is left
+- [Lattice assistant progress](lattice-assistant-progress.md) — chain done; runtime=llama.cpp; in-app model install built (Drive ids + licence pending), nothing committed
+- [Mac Studio setup](mac-studio-setup.md) — SDKROOT linker workaround, real repo paths, GGUFs placed by user
