@@ -77,6 +77,7 @@ def model_signatures(e):
 class Episode:
     def __init__(self, suite, name, mcp, request, grade, docs=None, think=False, meta=None):
         self.suite, self.name, self.mcp, self.grade, self.think = suite, name, mcp, grade, think
+        self.request = request
         self.backend = HarnessBackend(mcp, docs=docs, confirm=lambda c: True)
         self.messages = [system_message(), user_message(snapshot(mcp), request)]
         self.done, self.final, self.turns, self.calls, self.end = False, "", 0, 0, None
